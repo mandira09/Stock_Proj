@@ -1,0 +1,57 @@
+<div class="dashboard">
+<div class="sidebar">
+   <div>
+    <h2 class="logo">Hello, {{username}}</h2>
+    
+<ul>
+  <li (click) = "goToDashboard()" >
+    Dashboard
+  </li>
+
+  <li (click) = "goToViewEmployeeDetails()">
+    View Employee Details
+  </li>
+
+  <li>
+    View Admin Details
+  </li>
+
+  <li (click) = "goToViewOrganizationDetails()">
+    View Organization Details
+  </li>
+</ul> 
+  </div>
+  </div>
+
+  <div class="content">
+<h2 class="title">Admin Details</h2>
+
+<div *ngIf="admins.length > 0; else noData" class="table-container">
+
+  <table class="admin-table">
+
+    <thead>
+      <tr>
+        <th>Sl No</th>
+        <th>Admin Name</th>
+        <th>Organization</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let ad of admins; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ ad.username}}</td>
+        <td>{{ ad.organizationName }}</td>
+      </tr>
+    </tbody>
+
+  </table>
+
+</div>
+
+<ng-template #noData>
+  <p class="no-data">No Data Found</p>
+</ng-template>
+</div>
+</div>

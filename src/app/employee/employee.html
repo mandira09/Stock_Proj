@@ -1,0 +1,127 @@
+ <div class="simple-toast" *ngIf="showToastMsg" [ngClass]="toastType">
+  <span class="icon">
+    {{ toastType === 'success' ? '✔' : '✖' }}
+  </span>
+
+  <span>{{ toastMessage }}</span>
+
+ 
+  <div class="progress-bar"></div>
+</div>
+
+
+<div class="employee-container">
+
+  <div class="employee-card">
+
+   
+    <div class="employee-header">
+      <div class="hello">Hello, {{ username }}</div>
+
+      <div class="title-center">
+        My Portfolio
+        <div class="title-underline"></div>
+      </div>
+    </div>
+
+    
+    <div class="portfolio-summary">
+      <div class="summary-header">
+        <span>HOLDINGS ({{ stocks.length }})</span>
+        <i class="fa fa-eye toggle-eye" (click)="toggleBalance()"></i>
+      </div>
+
+      <div class="total">
+        <span *ngIf="showBalance">
+          ₹{{ AllStocksValue?.totalCurrentValue }}
+        </span>
+        <span *ngIf="!showBalance">
+          ₹ ******
+        </span>
+      </div>
+
+      <div class="invested-small">
+        (₹{{ AllStocksValue?.totalInvested }})
+      </div>
+    </div>
+
+   
+    <div class="stocks-list" *ngIf="stocks && stocks.length > 0; else noPortfolio">
+
+      <div class="stock-row" *ngFor="let stock of stocks">
+
+       
+        <div class="col stock-col">
+          <div class="main">{{ stock.stockName }}</div>
+          <div class="sub">{{ stock.quantity }} shares</div>
+        </div>
+
+       
+       <div class="col graph-col">
+          <div 
+            class="graph"
+            [ngClass]="
+              stock.currentValue > stock.investedPrice
+                ? 'up'
+                : stock.currentValue < stock.investedPrice
+                  ? 'down'
+                  : 'flat'
+            ">
+          </div>
+        </div>
+
+      
+        <div class="col price-col">
+          <div class="main"
+               [ngClass]="stock.currentValue >= stock.investedPrice ? 'profit' : 'loss'">
+            ₹{{ stock.currentValue }}
+          </div>
+          <div class="sub">
+            ₹{{ stock.investedPrice }}
+          </div>
+        </div>
+
+    
+        <div class="col action-col">
+          <button class="buy-btn" (click)="openBuy(stock,'BUY')">Buy</button>
+          <button class="sell-btn" (click)="openSell(stock,'SELL')">Sell</button>
+        </div>
+
+      </div>
+
+    </div>
+
+    
+    <ng-template #noPortfolio>
+      <div class="no-data-box">
+        <h3>No portfolio data available</h3>
+      </div>
+    </ng-template>
+
+  </div>
+
+  <div *ngIf="isBuyOrSellClicked" class="modal-backdrop">
+    <div class="modal-box">
+
+      <h2>{{ selectedStock.stockName }}</h2>
+
+      <label>No. of Shares</label>
+      <input type="number" [(ngModel)]="quantity" min="1" />
+
+      <label>Price per Share</label>
+      <input type="number" [value]="selectedStock.currentValue/selectedStock.quantity" readonly />
+
+      <div class="total">
+        Margin Required: ₹{{ total }}
+      </div>
+
+      <div class="actions">
+        <button class="confirm" (click)="confirm()">Confirm</button>
+        <button class="cancel" (click)="cancel()">Cancel</button>
+      </div>
+
+    </div>
+  </div>
+
+</div> 
+

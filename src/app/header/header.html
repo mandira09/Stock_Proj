@@ -1,0 +1,55 @@
+<header>
+  <nav>
+  <div  class="nav-brand" *ngIf = "title === 'Equity Award Tracker';  else noData" class="title">
+    <span class="nav-name">Equity <span>Award</span> Tracker</span>
+  </div>
+</nav>
+
+  <ng-template #noData>
+    <p class="title">{{ title }}</p>
+  </ng-template>
+
+
+  <div class="right-section">
+    <div class="emp-actions" *ngIf="isEmployeePage() || isStockPage() || isTransactionPage()">
+
+      <span *ngIf="isStockPage()|| isTransactionPage()" (click)="goPortfolio()">Portfolio</span>
+      <span *ngIf="isEmployeePage()|| isTransactionPage()" (click)="goStocks()">Stocks</span>
+      <span *ngIf="isStockPage()|| isEmployeePage()" (click)="goTransactions()">Transactions</span>
+
+      <div class="profile-container" (click)="toggleMenu()">
+        <i class="fas fa-user-circle profile-icon"></i>
+        <div class="dropdown" *ngIf="showMenu">
+          <p class="username">{{username}}</p>
+          <button class="logout-btn" (click)="logout()">Logout</button>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="emp-actions" *ngIf="isAdminPage()">
+
+      <span (click)="AddStocks()">Add Stocks</span>
+      <span (click)="ManageStocks()">Manage Stocks</span>
+
+      <div class="profile-container" (click)="toggleMenu()">
+        <i class="fas fa-user-circle profile-icon"></i>
+        <div class="dropdown" *ngIf="showMenu">
+          <p class="username">{{username}}</p>
+          <button class="logout-btn" (click)="logout()">Logout</button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+   
+ <div class="emp-actions" *ngIf="isLoginPage()">
+
+      <span (click)="logout()" style="color: white;">Home</span>
+ </div>
+  <h2 class="log" *ngIf="isSystemPage()" (click)="logout()">Logout</h2>
+  <h2 class="lo" *ngIf="isSuPage()" (click)="logout()">Logout</h2>
+  <h2 class="log" *ngIf="isSubPage()" (click)="goDashboard()">Dashboard</h2>
+
+</header>

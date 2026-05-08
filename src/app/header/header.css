@@ -1,0 +1,121 @@
+
+
+header {
+  background-color: #0b1c39;
+  padding: 30px 15px;   
+  display: flex;        
+  justify-content: space-between;  
+  align-items: center;  
+  box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+}
+
+
+.title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: bold;
+  color: white;
+   user-select: none;          
+  caret-color: transparent;  
+  cursor: default;   
+}
+
+.log {
+  margin: 0;
+  cursor: pointer;
+  border-radius: 8px;
+  color: white;
+  font-size: 20px;
+   user-select: none;          
+  caret-color: transparent;   
+  cursor: default;   
+}
+.lo {
+  margin: 0;
+  cursor: pointer;
+  border-radius: 8px;
+  color: white;
+  font-size: 20px;
+   user-select: none;          
+  caret-color: transparent;   
+  cursor: default;   
+}
+.emp-actions {
+  display: flex;
+  gap: 25px;
+ align-items: center;
+}
+.emp-actions span {
+  margin: 0;
+  color: white;
+  font-size: 20px;
+  user-select: none;
+  caret-color: transparent;
+  cursor: pointer;
+  
+}
+.profile-icon {
+  font-size: 30px;
+  color: white;
+  user-select: none;
+}
+.right-section {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-left: auto; 
+}
+.profile-container {
+  position: relative;
+  cursor: pointer;
+}
+
+.dropdown {
+  position: absolute;
+  top: 35px;
+  right: 0;
+  background: white;
+  color: black;
+  border-radius: 8px;
+  width: 150px;
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+  padding: 10px;
+  text-align: center;
+}
+.username {
+  margin: 5px 0;
+  font-weight: bold;
+  user-select: none;
+}
+
+.logout-btn {
+  width: 100%;
+  padding: 6px;
+  border: none;
+  background-color: #0b1c39;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.logout-btn:hover {
+  background-color: #1e3a5f;
+}
+  .nav-brand {
+    display: flex; align-items: center; gap: 0.75rem;
+    text-decoration: none;
+    user-select: none;
+ 
+  }
+
+  .nav-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.01em;
+    user-select: none;
+  }
+
+   .nav-name span { color: var(--gold); }
+

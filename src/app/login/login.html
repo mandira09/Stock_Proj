@@ -1,0 +1,86 @@
+ <!-- <div class="login-container">
+  <div class="login-card">
+    <h2 class="head">Sign In</h2>
+    <form #loginForm="ngForm" (ngSubmit)=" login() ">
+
+      <label>Username</label>
+      <input type="text" [(ngModel)]="username" name="username" (input)="clearError()" placeholder="Enter the name"
+        required />
+
+      <label>Password</label>
+      <input type="password" [(ngModel)]="password" name="password" #passwordCtrl = "ngModel" (input)="clearError()"
+        placeholder="Enter the password" required pattern="^(?=[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$" />
+
+      <small *ngIf="passwordCtrl.errors?.['pattern']" style=" font-size: 15px;-webkit-text-stroke: 0px white;">
+        Password must start with a capital letter, be 8+ characters, and include a number and special character.
+      </small>
+
+
+      <div *ngIf="errorMessage" class="error-msg">
+        {{ errorMessage }}
+      </div>
+
+      <button type="submit" [disabled]="loginForm.invalid">Login</button>
+
+      <span class= "Forgot" (click) = ForgotPassword()>Forgot Password?</span>
+
+    </form>
+  </div>
+</div>
+ -->
+
+
+
+ <div class="page-wrapper">
+
+  <div class="main-card">
+
+    <!-- LEFT IMAGE -->
+    <div class="left-panel">
+      <img src="assets/welcome.png" alt="Welcome" />
+    </div>
+
+    <!-- RIGHT LOGIN -->
+    <div class="right-panel">
+      <div class="form-box">
+
+        <h2 class="head">Sign In</h2>
+
+        <form #loginForm="ngForm" (ngSubmit)="login()">
+
+          <label>USERNAME</label>
+          <input type="text"
+            [(ngModel)]="username"
+            name="username"
+            placeholder="Enter the name"
+            required />
+
+          <label>PASSWORD</label>
+          <input type="password"
+            [(ngModel)]="password"
+            name="password"
+            #passwordCtrl="ngModel"
+            placeholder="Enter the password"
+            required
+            pattern="^(?=[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$" />
+
+          <small *ngIf="passwordCtrl.errors?.['pattern']">
+            Password must start with a capital letter, be 8+ characters, and include a number and special character.
+          </small>
+
+          <div *ngIf="errorMessage" class="error-msg">
+            {{ errorMessage }}
+          </div>
+
+          <button type="submit" [disabled]="loginForm.invalid">Login</button>
+
+          <span class="Forgot" (click)="ForgotPassword()">Forgot Password?</span>
+
+        </form>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>

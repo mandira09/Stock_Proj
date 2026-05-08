@@ -1,0 +1,72 @@
+
+<div class="simple-toast" *ngIf="showToastMsg" >
+
+  ✔ Stock added successfully
+
+<div class="progress-bar"></div>
+</div>
+
+<div *ngIf="isBuyClicked === false">
+
+  <div class="title-center">
+    Stock details
+    <div class="title-underline"></div>
+  </div>
+
+  <div *ngIf="stocks.length > 0; else noData" class="table-container">
+    <table class="Employee-table">
+      <thead>
+        <tr>
+          <th>Sl No</th>
+          <th>Stock Name</th>
+          <th>Stock Symbol</th>
+          <th>Price</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let stock of stocks; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ stock.stockName }}</td>
+          <td>{{ stock.stockSymbol }}</td>
+          <td>₹ {{ stock.price }}</td>
+          <td>
+            <button class="buy-btn" (click)="openBuy(stock)">Buy</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #noData>
+    <p class="no-data">No Employee Found</p>
+  </ng-template>
+
+</div>
+
+
+<div *ngIf="isBuyClicked" class="modal-backdrop">
+
+  <div class="modal-box">
+
+    <h2>{{ selectedStock?.stockName }}</h2>
+
+    <label>No. of Shares</label>
+    <input type="number" [(ngModel)]="quantity" min="1" />
+
+    <label>Price per Share</label>
+    <input type="number" [value]="selectedStock?.price" readonly />
+
+    <div class="total">
+      Margin Required: ₹{{ total }}
+    </div>
+
+    <div class="actions">
+      <button class="confirm" (click)="confirm()">Confirm</button>
+      <button class="cancel" (click)="cancel()">Cancel</button>
+    </div>
+
+  </div>
+
+</div>

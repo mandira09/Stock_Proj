@@ -1,0 +1,391 @@
+ /* .features {
+  width: 100%;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.employee-card {
+  width: 100%;
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px;
+  box-sizing: border-box;
+   user-select: none;
+}
+
+
+.emp-table {
+  width: 100%;
+  overflow-x: auto; 
+}
+
+table {
+  width: 100%;             
+  border-collapse: collapse;
+  min-width: 600px;       
+}
+
+th, td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+thead th {
+  background-color: #f5f5f5;
+  font-weight: 600;
+}
+
+.permission-buttons {
+  display: flex;
+  gap: 10px;
+}
+.permission-buttons button {
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  color: #fff;
+}
+.permission-buttons button.enabled {
+  background: linear-gradient(135deg, #28a745, #1e7e34);
+  box-shadow: 0 4px 10px rgba(40, 167, 69, 0.4);
+}
+.permission-buttons button.disabled {
+  background: linear-gradient(135deg, #dc3545, #a71d2a);
+  box-shadow: 0 4px 10px rgba(220, 53, 69, 0.4);
+}
+.permission-buttons button:hover {
+  transform: translateY(-1px);
+  opacity: 0.9;
+}
+.permission-buttons button:active {
+  transform: translateY(0);
+}
+
+.title{
+  text-align: center;
+  color : red;
+}
+
+td select {
+  width: 120px;
+  padding: 6px 32px 6px 12px;      
+  border-radius: 20px;            
+  border: 1px solid #ccc;
+  background-color: #f9f9f9;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  appearance: none;               
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg width='12' height='8' viewBox='0 0 12 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23666' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  transition: all 0.2s ease;
+}
+
+
+td select:focus {
+  outline: none;
+  
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
+}
+
+
+td select option[value="true"] {
+  color: #28a745;
+}
+
+td select option[value="false"] {
+  color: #dc3545;
+}
+.no-data-box {
+  text-align: center;
+  padding: 40px;
+  margin-top: 20px;
+  background: #f8f9fc;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.no-data-box h3 {
+  color: #2d3e63;
+  margin-bottom: 8px;
+}
+
+.admin-header {
+  width: 100%;
+}
+.admin-header .hello {
+  text-align: left;
+  padding-left: 5px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #333;
+}
+.admin-header .title-center {
+  text-align: center;
+  font-size: 26px;
+  font-weight: 600;
+  color: #0B1628;
+  margin-top: 5px;
+}
+
+
+.title.success {
+  color: green;
+}
+.title.error {
+  color: red;
+}
+.permission-buttons button.inactive {
+  background: #ccc;
+  color: #666;
+  cursor: not-allowed;
+  box-shadow: none;
+  opacity: 0.6;
+}
+.permission-buttons button.inactive:hover {
+  transform: none;
+  opacity: 0.6;
+}  */
+
+
+
+/* ================= ROOT BASE ================= */
+.features {
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* ================= CARD (HOMEPAGE STYLE) ================= */
+.employee-card {
+  width: 100%;
+  background: var(--white);
+  border-radius: 16px;
+  padding: 24px;
+  box-sizing: border-box;
+  border: 1px solid var(--cream-dark);
+  box-shadow: 0 8px 24px rgba(11,22,40,0.06);
+  transition: all 0.25s ease;
+  user-select: none;
+}
+
+.employee-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px rgba(11,22,40,0.1);
+}
+
+/* ================= HEADER ================= */
+.admin-header {
+  width: 100%;
+  margin-bottom: 20px;
+  padding: 10px 0 20px 0;
+}
+
+/* HELLO TEXT */
+.admin-header .hello {
+  text-align: left;
+  padding-left: 10px;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text-primary);
+  position: relative;
+  display: inline-block;
+}
+
+/* GOLD UNDERLINE */
+.admin-header .hello::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  margin-top: 6px;
+}
+
+/* CENTER TITLE */
+.admin-header .title-center {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 10px;
+}
+
+
+/* TITLE */
+.title-center {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  margin-top: 10px;
+  font-family: 'Playfair Display', serif;
+}
+
+/* UNDERLINE */
+.title-underline {
+  width: 120px;
+  height: 3px;
+  margin: 10px auto 0;
+  background: linear-gradient(90deg, transparent, #C9A84C, transparent);
+  border-radius: 10px;
+  position: relative;
+}
+
+.title-underline::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: #C9A84C;
+  border-radius: 50%;
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* ================= MESSAGE ================= */
+.title {
+  text-align: center;
+  font-weight: 500;
+  margin-bottom: 12px;
+  transition: all 0.3s ease;
+}
+
+.title.success {
+  color: #1AB46C;
+}
+
+.title.error {
+  color: #F87171;
+}
+
+/* ================= TABLE ================= */
+.emp-table {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+/* TABLE HEADER */
+thead th {
+  background-color: rgba(11,22,40,0.03);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* TABLE CELLS */
+th, td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+/* ================= PERMISSION BUTTONS ================= */
+.permission-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.permission-buttons button {
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  color: #fff;
+}
+
+/* ENABLED (GREEN) */
+.permission-buttons button.enabled {
+  background: linear-gradient(135deg, #1AB46C, #4ADE80);
+  box-shadow: 0 4px 10px rgba(26,180,108,0.4);
+}
+
+/* DISABLED (RED) */
+.permission-buttons button.disabled {
+  background: linear-gradient(135deg, #F87171, #DC2626);
+  box-shadow: 0 4px 10px rgba(239,68,68,0.4);
+}
+
+/* INACTIVE (OPAQUE) */
+.permission-buttons button.inactive {
+  background: #ccc;
+  color: #666;
+  cursor: not-allowed;
+  box-shadow: none;
+  opacity: 0.6;
+}
+
+/* HOVER EFFECT */
+.permission-buttons button:hover {
+  transform: translateY(-1px);
+  opacity: 0.9;
+}
+
+/* DISABLE HOVER FOR INACTIVE */
+.permission-buttons button.inactive:hover {
+  transform: none;
+  opacity: 0.6;
+}
+
+/* ================= STATUS DROPDOWN ================= */
+td select {
+  width: 120px;
+  padding: 6px 32px 6px 12px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  background-color: #f9f9f9;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg width='12' height='8' viewBox='0 0 12 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23666' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  transition: all 0.2s ease;
+}
+
+td select:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(201,168,76,0.25);
+}
+
+/* OPTION COLORS */
+td select option[value="true"] {
+  color: #1AB46C;
+}
+
+td select option[value="false"] {
+  color: #F87171;
+}
+
+/* ================= NO DATA ================= */
+.no-data-box {
+  text-align: center;
+  padding: 40px;
+  margin-top: 20px;
+  background: #f8f9fc;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.no-data-box h3 {
+  color: #2d3e63;
+  margin-bottom: 8px;
+}

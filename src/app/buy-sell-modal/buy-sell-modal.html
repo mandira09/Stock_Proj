@@ -1,0 +1,24 @@
+<div class="modal-backdrop">
+
+  <div class="modal-box">
+
+    <h2>{{ type | uppercase }} {{ stock?.name }}</h2>
+
+    <label>No. of Shares</label>
+    <input type="number" [(ngModel)]="quantity" min="1" />
+
+    <label>Price per Share</label>
+    <input type="number" [(ngModel)]="price" />
+
+    <div class="total">
+      Total: ₹{{ total }}
+    </div>
+
+    <div class="actions">
+      <button class="confirm" (click)="confirm()">Confirm</button>
+      <button class="cancel" (click)="cancel()">Cancel</button>
+    </div>
+
+  </div>
+
+</div>

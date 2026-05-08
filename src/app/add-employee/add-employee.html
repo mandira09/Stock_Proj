@@ -1,0 +1,114 @@
+<div class="Employee-container">
+  <div class="Employee-card">
+    <div *ngIf="!isSuccess">
+
+      <h2>Add Admin / Employee Details</h2>
+
+      <form #AdminForm="ngForm" (ngSubmit)="onAdd(AdminForm)">
+
+
+        <label>
+          FirstName <span class="required">*</span>
+        </label>
+        <input type="text" [(ngModel)]="Firstname" name="firstName" required />
+
+
+        <label>LastName</label>
+        <input type="text" [(ngModel)]="Lastname" name="LastName" placeholder="Optional" />
+
+
+
+
+
+        <label>
+          Organization <span class="required">*</span>
+        </label>
+        <select [(ngModel)]="organizationName" name="organization" (change)="onOrgChange()" required>
+
+          <option [ngValue]="null" disabled>Select Organization</option>
+
+          <option *ngFor="let org of organizations" [ngValue]="org">
+            {{ org.name }}
+          </option>
+        </select>
+
+
+        <label>
+          Select Role <span class="required">*</span>
+        </label>
+        <select [(ngModel)]="role" name="role" (change)="onRoleChange()" required>
+
+          <option value="" disabled>Select Role</option>
+          <option value="admin">Admin</option>
+          <option value="employee">Employee</option>
+        </select>
+
+
+        <div *ngIf="role === 'employee'">
+
+          <label>
+            Select Admin <span class="required">*</span>
+          </label>
+
+          <select *ngIf="!noAdmins" [(ngModel)]="selectedAdminId" name="admin" required>
+
+            <option [ngValue]="null" disabled>Select Admin</option>
+
+            <option *ngFor="let a of admins" [ngValue]="a.id">
+              {{ a.username }}
+            </option>
+
+          </select>
+
+          <div *ngIf="noAdmins" class="no-admin-msg">
+            No admins found. Please create an admin first.
+          </div>
+
+        </div>
+
+
+        <label>
+          Password <span class="required">*</span>
+        </label>
+        <input type="password" [(ngModel)]="password" name="password" required
+          pattern="^(?=[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$" #passwordCtrl="ngModel"
+          (input)="clearError()" />
+
+        <small *ngIf="passwordCtrl.invalid && passwordCtrl.value" style="color:red;">
+          Password must start with a capital letter, be 8+ characters,
+          and include a number and special character.
+        </small>
+
+
+        <div *ngIf="errorMessage" style="color:red; margin-top:10px;">
+          {{ errorMessage }}
+        </div>
+
+
+        <div class="btn-row">
+          <button type="submit" [disabled]="AdminForm.invalid">
+            Submit
+          </button>
+
+          <button type="button" (click)="goBack()">
+            Go Back
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+
+    <div class="success-box" *ngIf="isSuccess">
+      <div class="icon">✔</div>
+      <h2>Thank You!</h2>
+      <p>{{ successMessage }}</p>
+
+      <div class="btn-row">
+        <button (click)="isSuccess = false">Add Another</button>
+        <button (click)="goBack()">Go Back</button>
+      </div>
+    </div>
+
+  </div>
+</div>

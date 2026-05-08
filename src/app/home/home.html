@@ -1,0 +1,181 @@
+
+<!-- NAV -->
+<!-- <nav>
+  <a href="#" class="nav-brand">
+    <div class="nav-logo">E</div>
+    <span class="nav-name">Equity <span>Award</span> Tracker</span>
+  </a>
+</nav> -->
+
+
+<!-- HERO -->
+<section class="hero" style="padding:0; max-width:none; margin:0;">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content" style="padding-top:9rem;">
+    <div>
+      <div class="hero-eyebrow fade-up">
+        <div class="hero-dot"></div>
+        Equity Management Platform
+      </div>
+      <h1 class="hero-title fade-up delay-1">
+        Stock tracking,<br><span class="accent">structured</span><br>for every role.
+      </h1>
+      <p class="hero-desc fade-up delay-2">
+        A multi-role platform for simulated stock management within organizations. Designed for ESMs, Admins, and Employees with controlled, transparent access.
+      </p>
+      <div class="hero-actions fade-up delay-3">
+        <!-- <a href="#" class="btn-primary"  routerLink="/login">Get Started →</a> -->
+         <div class="nav-login" (click)="login()">Sign In</div>
+        <a href="#features" class="btn-ghost">Learn more</a>
+      </div>
+    </div>
+    <div class="hero-visual fade-up delay-2">
+      <div class="mock-card">
+        <div class="mock-card-header">
+          <span class="mock-label">Portfolio Value</span>
+          <span class="mock-badge badge-green">▲ 12.4%</span>
+        </div>
+        <div class="mock-value">₹4,82,650</div>
+        <div class="mock-sub">Total invested: ₹4,30,000</div>
+        <div class="bar-track" style="margin-top:1rem;"><div class="bar-fill" style="width:72%;"></div></div>
+      </div>
+      <div class="mock-card">
+        <div class="mock-card-header">
+          <span class="mock-label">Holdings</span>
+          <span class="mock-badge badge-amber">4 Stocks</span>
+        </div>
+        <div class="mock-row">
+          <div><div class="mock-stock-name">INFY</div><div class="mock-stock-qty">120 shares</div></div>
+          <div class="mock-change-pos">+8.2%</div>
+        </div>
+        <div class="mock-row">
+          <div><div class="mock-stock-name">TCS</div><div class="mock-stock-qty">45 shares</div></div>
+          <div class="mock-change-pos">+5.7%</div>
+        </div>
+        <div class="mock-row">
+          <div><div class="mock-stock-name">WIPRO</div><div class="mock-stock-qty">200 shares</div></div>
+          <div class="mock-change-neg">−2.1%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROLES -->
+<div style="background:var(--cream);">
+<section style="padding-top:5rem; padding-bottom:5rem;">
+  <div class="section-eyebrow">Role-Based Access</div>
+  <h2 class="section-title">Three roles. One platform.</h2>
+  <div class="divider"></div>
+  <p class="section-desc">Each user operates within clearly defined boundaries — from organization-level control to individual portfolio management.</p>
+
+  <div class="roles-grid">
+    <div class="role-card esm">
+      <div class="role-icon icon-navy">🏛️</div>
+      <div class="role-name">System Manager</div>
+      <div class="role-tag">ESM</div>
+      <p class="role-desc">The master controller. Oversees the entire system, creates organizations, and manages user hierarchy.</p>
+      <ul class="role-features">
+        <li>Create organizations</li>
+        <li>Add Admins & Employees</li>
+        <li>View user details</li>
+      </ul>
+    </div>
+    <div class="role-card admin">
+      <div class="role-icon icon-gold">⚙️</div>
+      <div class="role-name">Admin</div>
+      <div class="role-tag">Organization Admin</div>
+      <p class="role-desc">Manages stocks exclusively for their organization, controls employee buy/sell permissions.</p>
+      <ul class="role-features">
+        <li>Add / update / delete stocks</li>
+        <li>Restrict employee trading</li>
+        <li>View organization employees</li>
+      </ul>
+    </div>
+    <div class="role-card employee">
+      <div class="role-icon icon-green">📈</div>
+      <div class="role-name">Employee</div>
+      <div class="role-tag">Trader</div>
+      <p class="role-desc">Buys, sells, and tracks their portfolio within their organization's available stocks.</p>
+      <ul class="role-features">
+        <li>Buy & sell stocks</li>
+        <li>View portfolio dashboard</li>
+        <li>Track transaction history</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+
+
+<div class="features-outer" id="features">
+  <div class="features-inner">
+    <div class="section-eyebrow">Core Features</div>
+    <h2 class="section-title features-title">Everything you need to manage equity.</h2>
+    <div class="divider"></div>
+    <p class="section-desc features-desc">Built to handle the complexity of multi-organization stock management with clarity and precision.</p>
+
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-icon">🔐</div>
+        <div class="feature-title">Role-Based Access Control</div>
+        <p class="feature-desc">Granular permissions ensure each user sees and does only what they're authorized to — no cross-organization data leaks.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📊</div>
+        <div class="feature-title">Portfolio Dashboard</div>
+        <p class="feature-desc">Live view of total investment, current value, profit/loss, and pie chart of stock distribution — all in one screen.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🕰️</div>
+        <div class="feature-title">Transaction History</div>
+        <p class="feature-desc">Complete buy/sell records with date, quantity, price, and per-transaction P&L. Filter by date range or stock.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🏢</div>
+        <div class="feature-title">Multi-Organization Support</div>
+        <p class="feature-desc">Run isolated stock environments for multiple organizations on a single platform — each completely sandboxed.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📐</div>
+        <div class="feature-title">Profit / Loss Calculation</div>
+        <p class="feature-desc">Automatic P&L using the formula: <em>(Selling Price − Buying Price) × Quantity</em> — transparent and instant.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🛡️</div>
+        <div class="feature-title">Secure Authentication</div>
+        <p class="feature-desc">JWT-based login with role-aware authorization, fast response times, and reliable PostgreSQL data storage.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STACK -->
+<!-- <div style="background:var(--cream);">
+<section class="stack-section">
+  <div class="section-eyebrow" style="text-align:center;">Technology Stack</div>
+  <h2 class="section-title" style="text-align:center;">Built on proven foundations.</h2>
+  <div class="stack-pills">
+    <div class="stack-pill"><div class="pill-dot" style="background:#DD0031;"></div>Angular</div>
+    <div class="stack-pill"><div class="pill-dot" style="background:#6DB33F;"></div>Spring Boot</div>
+    <div class="stack-pill"><div class="pill-dot" style="background:#336791;"></div>PostgreSQL</div>
+    <div class="stack-pill"><div class="pill-dot" style="background:#000000;"></div>JWT Auth</div>
+    <div class="stack-pill"><div class="pill-dot" style="background:var(--gold);"></div>REST API</div>
+  </div>
+</section>
+</div> -->
+
+<!-- CTA -->
+<!-- <div class="cta-section">
+  <h2 class="cta-title">Ready to take control<br>of your equity?</h2>
+  <p class="cta-desc">Sign in to access your personalized dashboard — whether you're managing an organization or tracking your own portfolio.</p>
+  <a href="#" class="btn-primary" style="font-size:1rem; padding:1rem 2.5rem;">Sign In to Dashboard →</a>
+</div> -->
+
+<!-- FOOTER -->
+<!-- <footer>
+  <div class="footer-brand">Equity <span>Award</span> Tracker</div>
+  <div class="footer-copy">© 2026 · All rights reserved</div>
+</footer> -->
+

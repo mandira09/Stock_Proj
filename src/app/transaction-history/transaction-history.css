@@ -1,0 +1,301 @@
+/*
+.table-container {
+  margin: 25px;
+  overflow-x: auto;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  padding: 15px;
+}
+
+.transaction-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  table-layout: fixed; 
+}
+
+
+.transaction-table thead {
+  background: lavender;
+}
+
+.transaction-table th {
+  padding: 12px;
+  font-weight: 600;
+  color: black;
+  letter-spacing: 0.5px;
+  text-align: center;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.transaction-table td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  color: #333;
+  text-align: center; 
+  word-wrap: break-word;
+}
+
+
+.transaction-table tbody tr {
+  transition: all 0.2s ease;
+}
+
+.transaction-table tbody tr:hover {
+  background: #f9fbff;
+  transform: scale(1.01);
+}
+
+.transaction-table tbody tr:nth-child(even) {
+  background: #fafafa;
+}
+.transaction-table th:nth-child(1),
+.transaction-table td:nth-child(1) {
+  width: 60px;
+}
+
+.transaction-table th:nth-child(2),
+.transaction-table td:nth-child(2) {
+  text-align: left; 
+  padding-left: 16px;
+}
+
+.transaction-table th:nth-child(3),
+.transaction-table td:nth-child(3) {
+  text-align: center;
+}
+
+.transaction-table th:nth-child(4),
+.transaction-table td:nth-child(4),
+
+.transaction-table th:nth-child(5),
+.transaction-table td:nth-child(5) {
+ text-align: center;
+  padding-right: 16px;
+}
+
+.transaction-table th:nth-child(6),
+.transaction-table td:nth-child(6) {
+  text-align: center;
+}
+.buy {
+  color: #16a34a;
+  font-weight: 600;
+}
+
+.sell {
+  color: #dc2626;
+  font-weight: 600;
+}
+.error {
+  color: #dc2626;
+  text-align: center;
+  margin-top: 10px;
+  font-weight: 500;
+}
+.no-data{
+  text-align: center;
+  margin-top: 40px;
+  padding: 20px;
+  color: #777;
+  font-size: 16px;
+  background: #fafafa;
+  border-radius: 10px;
+  border: 1px dashed #ddd;
+  color: red;
+}
+
+
+
+.title-center {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  margin-top: 10px;
+  font-family: 'Playfair Display', serif;
+}
+
+.title-underline {
+  width: 120px;
+  height: 3px;
+  margin: 10px auto 0;
+  background: linear-gradient(90deg, transparent, #C9A84C, transparent);
+  border-radius: 10px;
+  position: relative;
+}
+
+.title-underline::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: #C9A84C;
+  border-radius: 50%;
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+} */
+
+
+/* TITLE */
+.title-center {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-top: 20px;
+  font-family: 'Playfair Display', serif;
+  color: var(--text-primary);
+}
+
+/* GOLD UNDERLINE */
+.title-underline {
+  width: 140px;
+  height: 3px;
+  margin: 10px auto 0;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  border-radius: 10px;
+  position: relative;
+}
+
+.title-underline::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* TABLE WRAPPER */
+.table-container {
+  width: 85%;
+  margin: 40px auto;
+  padding: 25px;
+
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: blur(14px);
+
+  border-radius: 16px;
+  border: 1px solid rgba(201,168,76,0.2);
+
+  box-shadow: 0 20px 60px rgba(11,22,40,0.12);
+  position: relative;
+}
+
+/* GOLD TOP LINE */
+.table-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+}
+
+/* TABLE */
+.transaction-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+/* HEADER */
+.transaction-table thead {
+  background: rgba(201,168,76,0.08);
+}
+
+.transaction-table th {
+  padding: 14px;
+  text-align: left;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* BODY */
+.transaction-table td {
+  padding: 14px;
+  border-bottom: 1px solid var(--cream-dark);
+  color: var(--text-primary);
+}
+
+/* ROW HOVER */
+.transaction-table tbody tr {
+  transition: all 0.2s ease;
+}
+
+.transaction-table tbody tr:hover {
+  background: rgba(201,168,76,0.08);
+}
+
+/* ================= TYPE BADGES ================= */
+
+.transaction-table td:nth-child(3) {
+  font-weight: 500;
+}
+
+/* BUY */
+.transaction-table td:has-text("BUY"),
+.transaction-type-buy {
+  color: #16a34a;
+}
+
+/* SELL */
+.transaction-type-sell {
+  color: #dc2626;
+}
+
+/* (Better Angular approach - use class in HTML if possible) */
+.type-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  display: inline-block;
+}
+
+.type-buy {
+  background: rgba(34,197,94,0.12);
+  color: #16a34a;
+}
+
+.type-sell {
+  background: rgba(239,68,68,0.12);
+  color: #dc2626;
+}
+
+/* EMPTY STATE */
+.no-data {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+/* ERROR */
+.error {
+  text-align: center;
+  margin-top: 20px;
+  color: #dc2626;
+  font-weight: 500;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .table-container {
+    width: 95%;
+    padding: 18px;
+  }
+
+  .transaction-table th,
+  .transaction-table td {
+    padding: 10px;
+    font-size: 0.8rem;
+  }
+}

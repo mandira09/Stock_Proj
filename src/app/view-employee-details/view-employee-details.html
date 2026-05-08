@@ -1,0 +1,53 @@
+<div class="dashboard">
+<div class="sidebar">
+   <div>
+    <h2 class="logo">Hello, {{username}}</h2>
+    
+  <ul>
+  <li (click) = "goDashboard()" >
+    Dashboard
+  </li>
+
+  <li routerLink="/sys-man/view-emp" routerLinkActive="active">
+    View Employee Details
+  </li>
+
+  <li (click) = "goToAdminDetails()">
+    View Admin Details
+  </li>
+
+  <li (click) = "goToViewOrganizationDetails()">
+    View Organization Details
+  </li>
+</ul>
+  </div>
+  </div>
+
+  <div class="content">
+<h2 class="title">Employee Details</h2>
+<div *ngIf="employees.length > 0; else noData" class="table-container">
+  <table class="Employee-table">
+     <thead>
+    <tr>
+      <th>Sl No</th>
+      <th>Name</th>
+      <th>Organization</th>
+      <th>Admin</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let emp of employees; let i = index">
+      <td>{{ i + 1 }}</td>
+      <td>{{ emp.username }}</td>
+      <td>{{ emp.organizationName }}</td>
+      <td>{{ emp.adminName }}</td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+
+<ng-template #noData>
+  <p class="no-data">No Data Found</p>
+</ng-template>
+</div>
+</div>

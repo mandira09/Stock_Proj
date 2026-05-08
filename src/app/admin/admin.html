@@ -1,0 +1,75 @@
+<div class="features">
+
+<div class="employee-card">
+ <div class="title" [ngClass]="messageType">
+  {{title}}
+</div>
+ <div class="admin-header">
+  <div class="hello">Hello, {{username}}</div>
+  <div class="title-center">
+      Employee Details
+        <div class="title-underline"></div>
+      </div>
+  <div class="divider"></div>
+</div>
+  <div class="emp-table">
+    <table *ngIf="employees && employees.length > 0; else noEmployees">
+      <thead>
+        <tr>
+          <th>Sl No.</th>
+          <th>Employee Name</th>
+          <th>Status</th>
+          <th>Permission</th>
+        </tr>
+      </thead>
+
+      <tbody>
+       <tr *ngFor="let emp of employees; let i = index">
+
+  <td>{{ i + 1 }}</td>
+  <td>{{ emp.username }}</td>
+  <td>
+    <select [(ngModel)]="emp.active" (change)="updateStatus(emp)">
+      <option [ngValue]="true">Active</option>
+      <option [ngValue]="false">Inactive</option>
+    </select>
+  </td>
+  <td>
+
+   <div class="permission-buttons">
+  <button 
+    (click)="setPermission(emp, 'BUY')"
+    [disabled]="!emp.active"
+    [ngClass]="{
+      'enabled': emp.canBuyStocks && emp.active,
+      'disabled': !emp.canBuyStocks && emp.active,
+      'inactive': !emp.active
+    }">
+    Buy
+  </button>
+
+  <button 
+    (click)="setPermission(emp, 'SELL')"
+    [disabled]="!emp.active"
+    [ngClass]="{
+      'enabled': emp.canSellStocks && emp.active,
+      'disabled': !emp.canSellStocks && emp.active,
+      'inactive': !emp.active
+    }">
+    Sell
+  </button>
+</div>
+
+  </td>
+</tr>
+      </tbody>
+    </table>
+     <ng-template #noEmployees>
+    <div class="no-data-box">
+      
+      <h3>No employees are added under this admin</h3>
+    </div>
+  </ng-template>
+  </div>
+</div>
+

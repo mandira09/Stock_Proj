@@ -1,0 +1,246 @@
+/* .dashboard {
+  display: flex;
+  
+}
+.sidebar {
+  width: 250px;
+  background: #1e3a5f;
+  color: white;
+  padding: 230px 15px;
+  padding-top: 10px;
+  margin: 10;
+  height: 100%;
+  box-sizing: border-box;
+  border-radius: 0;
+  user-select: none;          
+ 
+}
+
+.sidebar .logo {
+  margin-top: 50px;
+  text-align: center;
+  margin-bottom: 20px;
+  user-select: none; 
+}
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+.sidebar ul li {
+  padding: 10px;
+  margin: 10px 0;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.sidebar ul li:hover,
+.sidebar ul li.active {
+  background: white;
+  color: #1e3a5f;
+}
+.content {
+  flex: 1;
+  padding: 0 50px;
+  margin: 50px;
+}
+.top-cards {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 100px;
+  user-select: none;          
+  caret-color: transparent; 
+}
+
+
+.card {
+  flex: 1;
+  background: #eaf3ff;
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+
+.features {
+  display: flex;
+  justify-content: space-between;
+  margin: 70px;
+  height: 150px;
+  gap: 30px;
+  width:80%
+  
+}
+
+.feature-card {
+  background: white;
+  padding: 30px;
+  text-align: center;
+  border-radius: 12px;
+  flex: 1;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  user-select: none; 
+  margin: 10px 0;
+} */
+
+
+.dashboard {
+  display: flex;
+  background: var(--cream);
+  min-height: 75vh;
+  user-select: none;
+}
+
+/* SIDEBAR - Premium Dark Panel */
+.sidebar {
+  width: 240px;
+  background: linear-gradient(180deg, var(--navy), #132040);
+  color: var(--white);
+  padding: 20px 15px;
+  box-sizing: border-box;
+  border-right: 1px solid rgba(201,168,76,0.2);
+  user-select: none;
+}
+
+.sidebar .logo {
+  margin: 30px 0;
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--gold);
+  user-select: none;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+
+}
+
+.sidebar ul li {
+  padding: 12px 14px;
+  margin: 8px 0;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.25s ease;
+  font-size: 1.0rem;
+  color: rgba(255,255,255,0.7);
+}
+
+.sidebar ul li:hover,
+.sidebar ul li.active {
+  background: rgba(201,168,76,0.12);
+  color: var(--gold);
+  transform: translateX(4px);
+}
+
+/* MAIN CONTENT */
+.content {
+  flex: 1;
+  padding: 40px;
+}
+
+/* TOP CARDS (Dashboard stats) */
+.top-cards {
+  display: flex;
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+/* CARD STYLE - matching landing mock cards */
+.card {
+  flex: 1;
+  background: var(--white);
+  padding: 25px;
+  border-radius: 14px;
+  text-align: center;
+  border: 1px solid var(--cream-dark);
+  box-shadow: 0 8px 24px rgba(11,22,40,0.06);
+  transition: all 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(11,22,40,0.12);
+}
+
+.card h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.card p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* FEATURES SECTION */
+.features {
+  display: flex;
+  gap: 25px;
+  margin-top: 50px;
+}
+
+/* FEATURE CARD - inspired from landing page */
+.feature-card {
+  background: var(--white);
+  padding: 25px;
+  text-align: left;
+  font-size: 20px;
+  border-radius: 16px;
+  flex: 1;
+  border: 1px solid var(--cream-dark);
+  box-shadow: 0 6px 20px rgba(11,22,40,0.06);
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* top gradient strip like landing page cards */
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 40px rgba(11,22,40,0.1);
+}
+
+.feature-card h4 {
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.feature-card p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .dashboard {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    display: flex;
+    overflow-x: auto;
+  }
+
+  .top-cards,
+  .features {
+    flex-direction: column;
+  }
+
+  .content {
+    padding: 20px;
+  }
+}

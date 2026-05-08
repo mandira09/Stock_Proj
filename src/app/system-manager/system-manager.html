@@ -1,0 +1,50 @@
+<div class="dashboard">
+  <div class="sidebar">
+    <div>
+      <h2 class="logo">Hello, {{username}}</h2>
+
+      <ul>
+        <li>
+          Dashboard
+        </li>
+
+        <li (click)="goToViewEmployeeDetails()">
+          View Employee Details
+        </li>
+
+        <li (click)="goToAdminDetails()">
+          View Admin Details
+        </li>
+
+        <li (click)="goToViewOrganizationDetails()">
+          View Organization Details
+        </li>
+      </ul>
+    </div>
+  </div>
+  
+  
+  <div class="content">
+    <div class="top-cards">
+      <div class="card">Employees <h3>{{employeecount}}</h3>
+      </div>
+      <div class="card">Admin <h3>{{admincount}}</h3>
+      </div>
+      <div class="card">Organizations <h3>{{orgCount }}</h3>
+      </div>
+    </div>
+    <div class="features">
+      <div class="feature-card" routerLink="/sys-man/add-org">
+        <div class="icon-circle">
+          <i class="fas fa-building"></i>
+        </div>
+        <p style="font-size: 20px; ">Add Organization</p>
+      </div>
+      <div class="feature-card" routerLink="/sys-man/add-emp">
+        <div class="icon-circle">
+          <i class="fas fa-user-plus"></i>
+        </div>
+        <p style="font-size: 20px; ">Add Employee / Admin</p>
+      </div>
+    </div>
+  </div>

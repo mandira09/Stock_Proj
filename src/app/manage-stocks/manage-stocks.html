@@ -1,0 +1,88 @@
+<div *ngIf="isPopupVisible" class="success-overlay">
+  <div class="success-box" [ngClass]="{'error-box': isError}">
+    
+    <div class="check-icon">
+      {{ isError ? '✖' : '✔' }}
+    </div>
+
+    <h2>{{ isError ? 'Error' : 'Thank You!' }}</h2>
+
+    <p>{{ message }}</p>
+
+    <div class="btn-group">
+      <button (click)="closePopup()">OK</button>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+<div class="employee-card">
+
+  <div class="card-header">
+    <h2 class="line">Update Stock Prices</h2>
+  </div>
+
+  <div class="emp-table">
+
+    <table *ngIf="stocks.length > 0; else noData">
+
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Stock Name</th>
+          <th>Symbol</th>
+          <th>Price</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let stock of stocks; let i=index">
+          <td>{{i+1}}</td>
+          <td>{{ stock.stockName }}</td>
+          <td>{{ stock.stockSymbol }}</td>
+          <td>
+           
+            <span *ngIf="editId !== stock.id">
+              ₹ {{ stock.price }}
+            </span>
+
+        
+            <input *ngIf="editId === stock.id" type="number" [(ngModel)]="newPrice" />
+          </td>
+
+          <td>
+
+            <button *ngIf="editId !== stock.id" class="edit" (click)="editPrice(stock)">
+              Edit
+            </button>
+
+            <button *ngIf="editId === stock.id" class="save" (click)="savePrice(stock)">
+              Save
+            </button>
+
+            <button *ngIf="editId === stock.id" class="cancel" (click)="cancelEdit()">
+              Cancel
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+    <ng-template #noData>
+    <div class="no-data-box">
+      <h3>No stocks available</h3>
+      
+    </div>
+  </ng-template>
+
+  </div>
+
+</div>

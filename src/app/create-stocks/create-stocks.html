@@ -1,0 +1,66 @@
+<div class="add-container">
+  <div class="add-card">
+
+    <div *ngIf="!isSuccess">
+
+      <h2>Add Stock</h2>
+
+      <form #stockForm="ngForm" (ngSubmit)="onAdd(stockForm)">
+
+        <label>Stock Name</label>
+        <input 
+          type="text"
+          [(ngModel)]="name"
+          name="name"
+          required
+          (input)="errorMessage=''"
+        />
+
+        <label>Stock Symbol</label>
+        <input 
+          type="text"
+          [(ngModel)]="symbol"
+          name="symbol"
+          required
+          (input)="errorMessage=''"
+        />
+
+        <label>Stock Price</label>
+        <input 
+          type="number"
+          [(ngModel)]="price"
+          name="price"
+          required
+          (input)="errorMessage=''"
+        />
+
+        <div *ngIf="errorMessage" class="error-msg">
+          {{ errorMessage }}
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" [disabled]="stockForm.invalid">
+            Add Stock
+          </button>
+
+          <button type="button" (click)="goBack()">
+            Go Back
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+    <div class="success-box" *ngIf="isSuccess">
+      <div class="icon">✔</div>
+      <h2>Thank You!</h2>
+      <p>{{ successMessage }}</p>
+
+      <div class="btn-row">
+        <button (click)="isSuccess = false">Add Another</button>
+        <button (click)="goBack()">Go Back</button>
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,191 @@
+<!-- <div class="add-container">
+  <div class="add-card">
+
+    <div *ngIf="!isSuccess">
+
+      <h2>Add Organization Details</h2>
+
+      <form #OrgForm="ngForm" (ngSubmit)="onAdd(OrgForm)">
+
+        
+        <label>Organization Name</label>
+        <input type="text"
+               [(ngModel)]="name"
+               name="name"
+               placeholder="Enter Organization Name"
+               required
+               (input)="clearError()" />
+
+        
+        <label>Sector</label>
+
+        <div class="search-box">
+
+          <input type="text"
+                 [(ngModel)]="searchText"
+                 name="sector"
+                 placeholder="Search sector..."
+                 [readonly]="!isSearchMode"
+                 (focus)="openDropdown()"
+                 (input)="onInputChange()"
+                 (blur)="handleBlur()" />
+
+          <i class="fa fa-search search-icon"
+   [class.active]="isSearchMode"
+   (click)="enableSearch($event)">
+</i>
+
+          <div class="dropdown" *ngIf="showDropdown">
+
+            <div *ngFor="let sector of filteredSectors"
+                 class="dropdown-item"
+                 (mousedown)="selectSector(sector)">
+              {{ sector }}
+            </div>
+
+            <div *ngIf="filteredSectors.length === 0" class="no-result">
+              No matches found
+            </div>
+
+          </div>
+
+        </div>
+
+       
+        <div *ngIf="sectorError" class="error-msg">
+          Please select a valid sector
+        </div>
+
+        <div *ngIf="errorMessage" class="error-msg">
+          {{ errorMessage }}
+        </div>
+
+      
+        <div class="btn-row">
+          <button type="submit" [disabled]="OrgForm.invalid || sectorError">
+            Submit
+          </button>
+
+          <button type="button" (click)="goBack()">
+            Go Back
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+
+    <div class="success-box" *ngIf="isSuccess">
+      <div class="icon">✔</div>
+      <h2>Thank You!</h2>
+      <p>{{ successMessage }}</p>
+
+      <div class="btn-row">
+        <button (click)="isSuccess = false">Add Another</button>
+        <button (click)="goBack()">Go Back</button>
+      </div>
+    </div>
+
+  </div>
+</div> -->
+
+
+<div class="add-container">
+  <div class="add-card">
+
+    <div *ngIf="!isSuccess">
+
+      <h2>Add Organization Details</h2>
+
+      <form #OrgForm="ngForm" (ngSubmit)="onAdd(OrgForm)">
+
+        <!-- Organization Name -->
+        <label>Organization Name</label>
+        <input type="text"
+               [(ngModel)]="name"
+               name="name"
+               placeholder="Enter Organization Name"
+               required
+               (input)="clearError()" />
+
+        <!-- Sector -->
+        <label>Sector</label>
+
+        <div class="search-box">
+          <input type="text"
+                 [(ngModel)]="searchText"
+                 name="sector"
+                 placeholder="Search sector..."
+                 [readonly]="!isSearchMode"
+                 (focus)="openDropdown()"
+                 (input)="onInputChange()"
+                 (blur)="handleBlur()" />
+
+          <i class="fa fa-search search-icon"
+             [class.active]="isSearchMode"
+             (click)="enableSearch($event)">
+          </i>
+
+          <div class="dropdown" *ngIf="showDropdown">
+            <div *ngFor="let sector of filteredSectors"
+                 class="dropdown-item"
+                 (mousedown)="selectSector(sector)">
+              {{ sector }}
+            </div>
+
+            <div *ngIf="filteredSectors.length === 0" class="no-result">
+              No matches found
+            </div>
+          </div>
+        </div>
+
+        <!-- Errors -->
+        <div *ngIf="sectorError" class="error-msg">
+          Please select a valid sector
+        </div>
+
+        <div *ngIf="errorMessage" class="error-msg">
+          {{ errorMessage }}
+        </div>
+
+        <!-- BUTTONS -->
+        <div class="btn-row">
+          <button type="submit"
+                  class="btn primary"
+                  [disabled]="OrgForm.invalid || sectorError">
+            Submit
+          </button>
+
+          <button type="button"
+                  class="btn secondary"
+                  (click)="goBack()">
+            Go Back
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+    <!-- SUCCESS SCREEN -->
+    <div class="success-box" *ngIf="isSuccess">
+      <div class="icon">✔</div>
+      <h2>Thank You!</h2>
+      <p>{{ successMessage }}</p>
+
+      <div class="btn-row">
+        <button type="button"
+                class="btn primary"
+                (click)="isSuccess = false">
+          Add Another
+        </button>
+
+        <button type="button"
+                class="btn secondary"
+                (click)="goBack()">
+          Go Back
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>

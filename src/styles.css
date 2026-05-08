@@ -1,1 +1,13 @@
-/* You can add global styles to this file, and also import other style files */
+ *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  :root {
+    --navy: #0B1628;
+    --navy-mid: #132040;
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --cream: #F7F3EC;
+    --cream-dark: #EDE6D9;
+    --text-primary: #0B1628;
+    --text-muted: #5A6477;
+    --white: #FFFFFF;
+  }
